@@ -7,11 +7,14 @@ const useInView = (threshold = 0.3) => {
   const [isInView, setIsInView] = useState(false);
 
   useEffect(() => {
+    const currentRef = ref.current;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsInView(true);
-          observer.unobserve(ref.current); // Deja de observar una vez que está en vista
+          if (currentRef) {
+            observer.unobserve(currentRef); // Deja de observar una vez que está en vista
+          }
         }
       },
       {
@@ -19,14 +22,14 @@ const useInView = (threshold = 0.3) => {
       }
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
+    if (currentRef) {
+      observer.observe(currentRef);
     }
 
     // Cleanup
     return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
+      if (currentRef) {
+        observer.unobserve(currentRef);
       }
     };
   }, [threshold]);

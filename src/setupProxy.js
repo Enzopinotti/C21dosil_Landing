@@ -1,12 +1,19 @@
 // src/setupProxy.js
 const { createProxyMiddleware } = require('http-proxy-middleware');
 
-const propsId = process.env.REACT_APP_PROPS_DEPLOY_ID;
-const leadsId = process.env.REACT_APP_LEADS_DEPLOY_ID;
+const extractId = (val) => {
+  if (!val) return '';
+  // Si es una URL completa, extraemos lo que está entre /s/ y /exec
+  const match = val.match(/\/s\/([^/]+)\/exec/);
+  return match ? match[1] : val;
+};
+
+const propsId = extractId(process.env.REACT_APP_PROPS_DEPLOY_ID);
+const leadsId = extractId(process.env.REACT_APP_LEADS_DEPLOY_ID);
 
 if (!propsId || !leadsId) {
-  console.error('❌  Faltan variables: REACT_APP_PROPS_DEPLOY_ID o REACT_APP_LEADS_DEPLOY_ID');
-  process.exit(1);
+  console.warn('⚠️  Atención: Faltan variables REACT_APP_PROPS_DEPLOY_ID o REACT_APP_LEADS_DEPLOY_ID.');
+  console.warn('La conexión con Google Scripts no funcionará correctamente hasta que las configures en el .env');
 }
 
 const origin = 'https://script.google.com';
@@ -19,6 +26,7 @@ module.exports = (app) => {
     createProxyMiddleware({
       target: origin,
       changeOrigin: true,
+      followRedirects: true,
       /*
        * /api/props?foo=bar  ➜  /macros/s/<id>/exec?foo=bar
        */
@@ -36,6 +44,7 @@ module.exports = (app) => {
     createProxyMiddleware({
       target: origin,
       changeOrigin: true,
+      followRedirects: true,
       pathRewrite: (_path, req) => {
         const query = req.url.split('?')[1] || '';
         return `${leadsPath}${query ? '?' + query : ''}`;

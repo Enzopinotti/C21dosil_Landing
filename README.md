@@ -41,7 +41,15 @@ Para ejecutar este proyecto localmente, sigue estos pasos:
 
 ## 📧 Configuración de Contacto
 
-El formulario de contacto utiliza **Formspree**. No requiere configuración de servidor. Al realizar el primer envío desde el sitio en producción o localhost, recibirás un email de confirmación para activar el formulario.
+El formulario de contacto utiliza **Google Apps Script** para el procesamiento de leads. Para que funcione correctamente, debes configurar las siguientes variables en un archivo `.env` en la raíz del proyecto:
+
+```env
+REACT_APP_LEADS_DEPLOY_ID=tu_id_de_despliegue
+REACT_APP_CONTACT_SECRET_KEY=tu_clave_secreta
+```
+
+1. **Despliegue:** Crea un Script de Google Apps que reciba peticiones POST y guarde los datos en una hoja de cálculo.
+2. **Seguridad:** Asegúrate de que la `SECRET_KEY` coincida entre tu script y la aplicación React.
 
 ---
 

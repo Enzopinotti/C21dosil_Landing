@@ -71,9 +71,10 @@ const Propiedades = () => {
                 <div className="propiedad-card" key={prop.ID}>
                 <Link to={`/propiedades/${prop.ID}`} className="imagen-container">
                     <img
-                    src={prop.ImgPrincipal || ''}
+                    src={`/assets/imagenesProp/prop${prop.ID}/Prop${prop.ID}_Img1.jpg`}
                     alt={prop.Título || 'Propiedad'}
                     className="imagen-principal"
+                    onError={(e) => { e.target.src = prop.ImgPrincipal || ''; }}
                     />
 
                     {/* Overlay que aparece al hacer hover */}

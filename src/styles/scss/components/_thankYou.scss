@@ -1,4 +1,4 @@
-// src/styles/thankYou.scss
+@use 'sass:color';
 @use '../utils/variables' as vars;
 .spacerHome{
     height: 2rem;
@@ -19,7 +19,7 @@
   .check-animation {
     display: flex;
     justify-content: center;
-
+    
     svg, video {
       width: 200px;
       height: 200px;
@@ -54,7 +54,7 @@
     transition: background-color 0.3s ease;
 
     &:hover {
-      background-color: darken(vars.$primary-color, 10%);
+      background-color: color.adjust(vars.$primary-color, $lightness: -10%);
     }
   }
 

@@ -19,7 +19,7 @@ const PropiedadDetalle = () => {
   useEffect(() => {
     obtenerPropiedades()
       .then((data) => {
-        const found = data.find((p) => p.ID == id);
+        const found = data.find((p) => String(p.ID) === String(id));
         setProperty(found || null);
         setLoading(false);
       })
@@ -32,13 +32,15 @@ const PropiedadDetalle = () => {
   // Construimos el array de imágenes al cambiar property
   useEffect(() => {
     if (property) {
+      // Usar imágenes locales
+      const propId = property.ID;
       const allImages = [
-        property.ImgPrincipal,
-        property.Img2,
-        property.Img3,
-        property.Img4,
-        property.Img5
-      ].filter(Boolean); // Omite undefined o strings vacías
+        `/assets/imagenesProp/prop${propId}/Prop${propId}_Img1.jpg`,
+        `/assets/imagenesProp/prop${propId}/Prop${propId}_Img2.jpg`,
+        `/assets/imagenesProp/prop${propId}/Prop${propId}_Img3.jpg`,
+        `/assets/imagenesProp/prop${propId}/Prop${propId}_Img4.jpg`,
+        `/assets/imagenesProp/prop${propId}/Prop${propId}_Img5.jpg`
+      ];
       setImages(allImages);
     }
   }, [property]);
@@ -174,6 +176,7 @@ const PropiedadDetalle = () => {
                     src={images[0]}
                     alt={property.Título || 'Propiedad'}
                     className="img-principal"
+                    onError={(e) => { e.target.src = property.ImgPrincipal || ''; }}
                   />
                 </div>
               )}
@@ -276,12 +279,16 @@ const PropiedadDetalle = () => {
             <div className="galeria-adicional">
               <h3>Más imágenes</h3>
               <div className={`imagenes-extra ${extraImagesClass}`}>
-                {extraImages.map((img, i) => (
+                {images.slice(1).map((img, i) => (
                   <img
                     key={i}
                     src={img}
                     alt={`Imagen Extra ${i}`}
+                    style={{ display: 'block' }} // Asegurar que se intenta mostrar
                     onClick={() => handleOpenModal(i + 1)}
+                    onError={(e) => {
+                      e.target.style.display = 'none'; // Ocultar si falla
+                    }}
                   />
                 ))}
               </div>

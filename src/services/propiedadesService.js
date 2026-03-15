@@ -1,6 +1,12 @@
 const isLocalhost = window.location.hostname === 'localhost';
 
-const deployId = process.env.REACT_APP_PROPS_DEPLOY_ID;
+const extractId = (val) => {
+  if (!val) return '';
+  const match = val.match(/\/s\/([^/]+)\/exec/);
+  return match ? match[1] : val;
+};
+
+const deployId = extractId(process.env.REACT_APP_PROPS_DEPLOY_ID);
 
 const API_URL = isLocalhost
   ? '/api/props'

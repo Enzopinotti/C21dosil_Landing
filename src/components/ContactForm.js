@@ -56,33 +56,24 @@ const ContactForm = ({ userIntent, defaultMessage = '', mostrarWhatsapp }) => {
     setIsSubmitting(true);
 
     try {
-      // Formspree Integration
-      const response = await fetch('https://formspree.io/f/enzopinottii@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          ...formData,
-          _subject: `Nuevo contacto de ${formData.nombre} - C21 Dosil`,
-          utm_id: leadId,
-        })
-      });
+      const dataConClave = {
+        ...formData,
+        secretKey: process.env.REACT_APP_CONTACT_SECRET_KEY,
+        id_utm: leadId,
+      };
 
-      if (response.ok) {
-        navigate('/thank-you');
-        setFormData({
-          nombre: '',
-          email: '',
-          telefono: '',
-          mensaje: '',
-          intencion: userIntent || '',
-        });
-      } else {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Error al enviar a Formspree');
-      }
+      console.log('✅ Formulario listo para enviar:', dataConClave);
+
+      await guardarFormulario(dataConClave);
+      navigate('/thank-you');
+
+      setFormData({
+        nombre: '',
+        email: '',
+        telefono: '',
+        mensaje: '',
+        intencion: userIntent || '',
+      });
     } catch (error) {
       setStatusMessage('Hubo un problema al enviar tu mensaje. Por favor, intenta nuevamente.');
       console.error('❌ Error al enviar formulario:', error);
